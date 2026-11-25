@@ -1,0 +1,60 @@
+project: safesite-vn
+version: "0.1.0"
+
+paths:
+  data_root: "~/data/safesite-vn"
+  raw_dir: "~/data/safesite-vn/raw"
+  processed_dir: "~/data/safesite-vn/processed"
+  weights_dir: "~/data/safesite-vn/weights"
+  runs_dir: "~/data/safesite-vn/runs"
+  results_dir: "results"
+  outputs_dir: "outputs"
+  snapshots_dir: "outputs/snapshots"
+  logs_dir: "logs"
+
+dataset:
+  source: roboflow
+  # TODO(Subtask 2): set workspace/project/version from the actual dataset and
+  # verify class names before running `make data`. Do not trust placeholders.
+  workspace: null
+  project: null
+  version: null
+  # Final normalized target classes (indices fixed by SPEC):
+  #   0 helmet, 1 no_helmet, 2 vest, 3 no_vest
+  class_map: {}   # source_name -> target_index; filled at Subtask 2
+  splits: [train, valid, test]
+
+model:
+  arch: yolo11n
+  imgsz: 640
+  batch: 8
+  epochs: 50
+  patience: 15
+  amp: true
+  workers: 2
+  device: 0
+
+rules:
+  min_consecutive: 15
+  cooldown_frames: 60
+  max_missing: 0
+  conf: 0.25
+  iou: 0.45
+  tracker_config: bytetrack.yaml
+
+export:
+  opset: 17
+  fp32_path: "~/data/safesite-vn/weights/yolo11n_fp32.onnx"
+  int8_path: "~/data/safesite-vn/weights/yolo11n_int8.onnx"
+  calibration_samples: 200
+
+bench:
+  warmup: 10
+  iterations: 100
+
+db:
+  path: "results/violations.db"
+
+app:
+  host: "127.0.0.1"
+  port: 7860

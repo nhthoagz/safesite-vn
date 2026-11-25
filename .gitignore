@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Model weights & exports (large binaries)
+*.pt
+*.onnx
+
+# Datasets & training artifacts (stored under ~/data/safesite-vn)
+data/
+weights/
+runs/
+*.db
+
+# Runtime outputs & logs
+logs/
+outputs/
