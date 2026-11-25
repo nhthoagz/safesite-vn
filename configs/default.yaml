@@ -14,14 +14,21 @@ paths:
 
 dataset:
   source: roboflow
-  # TODO(Subtask 2): set workspace/project/version from the actual dataset and
-  # verify class names before running `make data`. Do not trust placeholders.
-  workspace: null
-  project: null
-  version: null
-  # Final normalized target classes (indices fixed by SPEC):
+  workspace: roboflow-universe-projects
+  project: construction-site-safety
+  version: 27
+  format: yolov8
+  # Normalized target classes (indices fixed by SPEC):
   #   0 helmet, 1 no_helmet, 2 vest, 3 no_vest
-  class_map: {}   # source_name -> target_index; filled at Subtask 2
+  target_classes: [helmet, no_helmet, vest, no_vest]
+  # source class name -> target index (verified against the Roboflow API for v27)
+  class_map:
+    "Hardhat": 0
+    "NO-Hardhat": 1
+    "Safety Vest": 2
+    "NO-Safety Vest": 3
+  # present in the source dataset but not PPE-of-interest -> dropped
+  ignore_classes: ["Mask", "NO-Mask", "Person", "Safety Cone", "machinery", "vehicle"]
   splits: [train, valid, test]
 
 model:

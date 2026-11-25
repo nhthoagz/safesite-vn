@@ -1,0 +1,78 @@
+{
+  "dataset": {
+    "workspace": "roboflow-universe-projects",
+    "project": "construction-site-safety",
+    "version": 27
+  },
+  "source_classes": [
+    "Hardhat",
+    "Mask",
+    "NO-Hardhat",
+    "NO-Mask",
+    "NO-Safety Vest",
+    "Person",
+    "Safety Cone",
+    "Safety Vest",
+    "machinery",
+    "vehicle"
+  ],
+  "class_map": {
+    "Hardhat": 0,
+    "NO-Hardhat": 1,
+    "Safety Vest": 2,
+    "NO-Safety Vest": 3
+  },
+  "ignored_classes": [
+    "Mask",
+    "NO-Mask",
+    "Person",
+    "Safety Cone",
+    "machinery",
+    "vehicle"
+  ],
+  "target_classes": [
+    "helmet",
+    "no_helmet",
+    "vest",
+    "no_vest"
+  ],
+  "images": {
+    "train": 2439,
+    "val": 81,
+    "test": 55
+  },
+  "instances": {
+    "helmet": {
+      "train": 3362,
+      "val": 79,
+      "test": 110
+    },
+    "no_helmet": {
+      "train": 2318,
+      "val": 69,
+      "test": 41
+    },
+    "vest": {
+      "train": 3156,
+      "val": 41,
+      "test": 61
+    },
+    "no_vest": {
+      "train": 3957,
+      "val": 106,
+      "test": 90
+    }
+  },
+  "dropped_images_no_target": {
+    "train": 164,
+    "val": 33,
+    "test": 27
+  },
+  "instance_totals": {
+    "helmet": 3551,
+    "no_helmet": 2428,
+    "vest": 3258,
+    "no_vest": 4153
+  },
+  "image_totals": 2575
+}
