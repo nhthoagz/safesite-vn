@@ -1,0 +1,22 @@
+{
+  "model": {
+    "arch": "yolo11n",
+    "weights": "/home/nhthoagz/data/safesite-vn/weights/best.pt"
+  },
+  "split": "test",
+  "images": 55,
+  "map50": 0.7514867195441424,
+  "map50_95": 0.4552304801607283,
+  "per_class_map50": {
+    "helmet": 0.8713506389418486,
+    "no_helmet": 0.5748125792639889,
+    "vest": 0.8150546978928193,
+    "no_vest": 0.7447289620779126
+  },
+  "per_class_map50_95": {
+    "helmet": 0.5534120482394822,
+    "no_helmet": 0.3086642626761237,
+    "vest": 0.5118185702166016,
+    "no_vest": 0.44702703951070566
+  }
+}
