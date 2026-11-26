@@ -19,6 +19,8 @@ train = [
     "ultralytics>=8.3.0,<8.4.0",
     "torch==2.5.1",
     "torchvision==0.20.1",
+    "onnx>=1.16",
+    "onnxslim>=0.1.28",
 ]
 dev = [
     "ruff>=0.6",
