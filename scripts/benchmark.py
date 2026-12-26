@@ -157,8 +157,8 @@ def main() -> int:
 
     report = {
         "models": {
-            "fp32": {"path": str(fp32), "size_mb": round(fp32.stat().st_size / 1e6, 2)},
-            "int8": {"path": str(int8), "size_mb": round(int8.stat().st_size / 1e6, 2)},
+            "fp32": {"path": fp32.name, "size_mb": round(fp32.stat().st_size / 1e6, 2)},
+            "int8": {"path": int8.name, "size_mb": round(int8.stat().st_size / 1e6, 2)},
         },
         "latency": {},
         "map50": {},

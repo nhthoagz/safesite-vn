@@ -1,11 +1,11 @@
 {
   "models": {
     "fp32": {
-      "path": "/home/nhthoagz/data/safesite-vn/weights/yolo11n_fp32.onnx",
+      "path": "yolo11n_fp32.onnx",
       "size_mb": 10.61
     },
     "int8": {
-      "path": "/home/nhthoagz/data/safesite-vn/weights/yolo11n_int8.onnx",
+      "path": "yolo11n_int8.onnx",
       "size_mb": 3.17
     }
   },
