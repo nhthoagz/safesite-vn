@@ -22,3 +22,7 @@ runs/
 # Runtime outputs & logs
 logs/
 outputs/
+
+# Local-only: interview prep and AI-tool config (not published)
+docs/INTERVIEW_NOTES*.md
+.clinerules/
